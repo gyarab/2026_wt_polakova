@@ -1,44 +1,71 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="cs">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
-    <title>Document</title>
-<script>
-    let galerie = [
-        "kůň.jpg", 
-        "koza.jpg",
-        "fretka.jpg",
-        "kočka.jpg",
-        "kotě.jpg",
-        "morče.jpg",
-        "kráva.jpg",
-        "pes.jpg",
-        "prase.jpg",
-    ]
-    let aktualni = 0
-    console.log(galerie[aktualni])
-
-</script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Galerie</title>
 </head>
 <body>
-    <div>class="container"
-        <h1>Galerie</h1>
-        <div class="row g-5 mb-5">
-            <div class="col-12 md:col-6 lg:col-4 xl:col-3 krabice">1</div>
-            <div class="col-12 md:col-6 lg:col-4 xl:col-3 krabice">2</div>
-            <div class="col-12 md:col-6 lg:col-4 xl:col-3 krabice">3</div>
-            <div class="col-12 md:col-6 lg:col-4 xl:col-3 krabice">4</div>
-            <div class="col-12 md:col-6 lg:col-4 xl:col-3 krabice">5</div>
-            <div class="col-12 md:col-6 lg:col-4 xl:col-3 krabice">6</div>
-            <div class="col-12 md:col-6 lg:col-4 xl:col-3 krabice">7</div>
-            <div class="col-12 md:col-6 lg:col-4 xl:col-3 krabice">8</div>
+    <div class="container text-center mt-5">
+        <h1 class="mb-4">Galerie</h1>
+        
+        <!-- Místo pro zobrazení jednoho obrázku -->
+        <div class="mb-3">
+            <img id="obrazek" src="kůň.jpg" alt="Obrázek v galerii" class="img-fluid rounded shadow" style="max-height: 500px; object-fit: contain;">
+        </div>
 
+        <!-- Ovládací tlačítka -->
+        <div>
+            <button id="btn-doleva" class="btn btn-primary me-2">← Doleva</button>
+            <button id="btn-doprava" class="btn btn-primary">Doprava →</button>
         </div>
     </div>
-    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
 
-    
+    <script>
+        const galerie = [
+            "kůň.jpg", 
+            "koza.jpg",
+            "fretka.jpg",
+            "kočka.jpg",
+            "kote.jpg",
+            "morče.jpg",
+            "kráva.jpg",
+            "pes.jpg",
+            "prase.jpg"
+        ];
+
+        let aktualni = 0;
+
+        // Načtení HTML prvků do proměnných
+        const imgElement = document.getElementById("obrazek");
+        const btnDoleva = document.getElementById("btn-doleva");
+        const btnDoprava = document.getElementById("btn-doprava");
+
+        // Funkce pro aktualizaci obrázku
+        function aktualizujObrazek() {
+            imgElement.src = galerie[aktualni];
+        }
+
+        // Kliknutí na tlačítko Doprava
+        btnDoprava.addEventListener("click", () => {
+            aktualni++;
+            // Pokud jsme za posledním obrázkem, vrátíme se na první (index 0)
+            if (aktualni >= galerie.length) {
+                aktualni = 0;
+            }
+            aktualizujObrazek();
+        });
+
+        // Kliknutí na tlačítko Doleva
+        btnDoleva.addEventListener("click", () => {
+            aktualni--;
+            // Pokud jsme před prvním obrázkem, skočíme na úplně poslední
+            if (aktualni < 0) {
+                aktualni = galerie.length - 1;
+            }
+            aktualizujObrazek();
+        });
+    </script>
 </body>
 </html>
